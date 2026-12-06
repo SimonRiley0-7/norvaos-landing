@@ -3,6 +3,9 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { Mail, Copy, Check, Download, Search } from 'lucide-react'
 import { NorvaBot } from './CactusSVG'
 
+const TELEMETRY_STATS_URL = 'https://norva-telemetry.norvaos.workers.dev/stats'
+const GITHUB_RELEASES_URL = 'https://api.github.com/repos/SimonRiley0-7/landingpage-install/releases?per_page=20'
+
 // ── Simple bar chart component
 function BarChart({ data }) {
   if (!data || data.length === 0) {
@@ -343,15 +346,42 @@ function LoginScreen({ onLogin }) {
 export function Dashboard() {
   const [isAuthed, setIsAuthed] = useState(() => sessionStorage.getItem('norva_dash') === 'true')
   const [stats, setStats] = useState(null)
+  const [telemetry, setTelemetry] = useState(null)
+  const [githubDownloads, setGithubDownloads] = useState(null)
   const [loading, setLoading] = useState(true)
   const [lastRefresh, setLastRefresh] = useState(null)
 
   const fetchStats = useCallback(async () => {
     setLoading(true)
     try {
-      const res = await fetch('/api/stats')
-      const data = await res.json()
-      setStats(data)
+      const [apiRes, telRes, ghRes] = await Promise.allSettled([
+        fetch('/api/stats').then(r => (r.ok ? r.json() : null)),
+        fetch(TELEMETRY_STATS_URL).then(r => (r.ok ? r.json() : null)),
+        fetch(GITHUB_RELEASES_URL).then(r => (r.ok ? r.json() : null)),
+      ])
+
+      if (apiRes.status === 'fulfilled' && apiRes.value) {
+        setStats(apiRes.value)
+      }
+      if (telRes.status === 'fulfilled' && telRes.value) {
+        setTelemetry(telRes.value)
+      }
+      if (ghRes.status === 'fulfilled' && Array.isArray(ghRes.value)) {
+        let total = 0
+        let mac = 0
+        let windows = 0
+        for (const rel of ghRes.value) {
+          for (const asset of rel.assets || []) {
+            const count = asset.download_count || 0
+            const name = (asset.name || '').toLowerCase()
+            if (name.endsWith('.blockmap') || name.endsWith('.yml')) continue
+            total += count
+            if (name.endsWith('.dmg') || name.includes('mac')) mac += count
+            else if (name.endsWith('.exe') || name.includes('win')) windows += count
+          }
+        }
+        setGithubDownloads({ total, mac, windows })
+      }
       setLastRefresh(new Date())
     } catch {
       // keep old data if refresh fails
@@ -408,10 +438,21 @@ export function Dashboard() {
     item.email?.toLowerCase().includes(waitlistSearch.toLowerCase())
   )
 
-  const macPct = stats?.totalDownloads > 0
-    ? Math.round((stats.macDownloads / stats.totalDownloads) * 100)
+  const totalDownloadsVal = (githubDownloads?.total ?? 0) > 0
+    ? githubDownloads.total
+    : (stats?.totalDownloads ?? githubDownloads?.total ?? '—')
+  const macDownloadsVal = (githubDownloads?.total ?? 0) > 0
+    ? githubDownloads.mac
+    : (stats?.macDownloads ?? githubDownloads?.mac ?? '—')
+  const winDownloadsVal = (githubDownloads?.total ?? 0) > 0
+    ? githubDownloads.windows
+    : (stats?.windowsDownloads ?? githubDownloads?.windows ?? '—')
+  const numericTotalDl = typeof totalDownloadsVal === 'number' ? totalDownloadsVal : 0
+  const numericMacDl = typeof macDownloadsVal === 'number' ? macDownloadsVal : 0
+  const macPct = numericTotalDl > 0
+    ? Math.round((numericMacDl / numericTotalDl) * 100)
     : 0
-  const winPct = 100 - macPct
+  const winPct = numericTotalDl > 0 ? 100 - macPct : 0
 
   return (
     <div style={{ minHeight: '100vh', background: '#080808', padding: '40px 32px', boxSizing: 'border-box' }}>
@@ -461,13 +502,106 @@ export function Dashboard() {
           </div>
         </motion.div>
 
-        {/* Stat Cards */}
-        <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap', marginBottom: 24 }}>
-          <StatCard label="Total Downloads" value={stats?.totalDownloads ?? '—'} sub="all platforms" color="#7B5CF0" delay={0} />
-          <StatCard label="Mac Downloads" value={stats?.macDownloads ?? '—'} sub={`${macPct}% of total`} color="#C4B0FA" delay={0.05} />
-          <StatCard label="Windows Downloads" value={stats?.windowsDownloads ?? '—'} sub={`${winPct}% of total`} color="#60A5FA" delay={0.1} />
-          <StatCard label="Waitlist Signups" value={stats?.waitlistCount ?? '—'} sub="verified emails" color="#34D399" delay={0.15} />
+        {/* Live Active Users & Installs */}
+        <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap', marginBottom: 16 }}>
+          <StatCard
+            label="Live Active Users"
+            value={telemetry?.live_active_users ?? '—'}
+            sub={`DAU ${telemetry?.dau ?? 0} · MAU ${telemetry?.mau ?? 0}`}
+            color="#34D399"
+            delay={0}
+          />
+          <StatCard
+            label="Total Installs"
+            value={telemetry?.total_installs ?? '—'}
+            sub="unique active devices"
+            color="#A78BFA"
+            delay={0.05}
+          />
+          <StatCard
+            label="Total Downloads"
+            value={totalDownloadsVal}
+            sub={githubDownloads ? 'GitHub Releases' : 'all platforms'}
+            color="#7B5CF0"
+            delay={0.1}
+          />
+          <StatCard
+            label="Waitlist Signups"
+            value={stats?.waitlistCount ?? '—'}
+            sub="verified emails"
+            color="#FBBF24"
+            delay={0.15}
+          />
         </div>
+
+        {/* Platform Download Split */}
+        <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap', marginBottom: 24 }}>
+          <StatCard label="Mac Downloads" value={macDownloadsVal} sub={`${macPct}% of downloads`} color="#C4B0FA" delay={0.18} />
+          <StatCard label="Windows Downloads" value={winDownloadsVal} sub={`${winPct}% of downloads`} color="#60A5FA" delay={0.22} />
+        </div>
+
+        {/* Active Users Now */}
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.24 }}
+          style={{
+            background: 'rgba(255,255,255,0.03)',
+            border: '1px solid rgba(255,255,255,0.07)',
+            borderRadius: 16,
+            padding: '24px',
+            marginBottom: 24,
+          }}
+        >
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 16 }}>
+            <div style={{ fontSize: 11, fontFamily: 'monospace', letterSpacing: '0.12em', color: 'rgba(255,255,255,0.35)', textTransform: 'uppercase' }}>
+              Active Users Now ({telemetry?.active_users_now?.length ?? 0})
+            </div>
+            <span style={{ fontSize: 11, fontFamily: 'monospace', color: '#34D399' }}>
+              ● 5-min heartbeat
+            </span>
+          </div>
+          {!telemetry?.active_users_now || telemetry.active_users_now.length === 0 ? (
+            <div style={{ color: 'rgba(255,255,255,0.25)', fontFamily: 'monospace', fontSize: 13, padding: '16px 0', textAlign: 'center' }}>
+              No live active sessions in the last 10 minutes
+            </div>
+          ) : (
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 8, maxHeight: 260, overflowY: 'auto' }}>
+              {telemetry.active_users_now.map((u, i) => {
+                const isMac = u.platform === 'darwin'
+                return (
+                  <div
+                    key={`${u.name}-${u.last_seen_iso}-${i}`}
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'space-between',
+                      padding: '10px 14px',
+                      borderRadius: 10,
+                      background: 'rgba(255,255,255,0.02)',
+                      border: '1px solid rgba(255,255,255,0.05)',
+                    }}
+                  >
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                      <span style={{ fontSize: 14 }}>{isMac ? '🍎' : '🪟'}</span>
+                      <div>
+                        <div style={{ fontSize: 13, color: '#fff', fontFamily: 'monospace' }}>
+                          {u.name || 'Anonymous'}
+                        </div>
+                        <div style={{ fontSize: 10, color: 'rgba(255,255,255,0.35)', fontFamily: 'monospace' }}>
+                          {isMac ? 'macOS' : u.platform} · v{u.version}
+                        </div>
+                      </div>
+                    </div>
+                    <div style={{ fontSize: 11, color: '#34D399', fontFamily: 'monospace' }}>
+                      {u.last_seen_iso ? new Date(u.last_seen_iso).toLocaleTimeString() : 'Live'}
+                    </div>
+                  </div>
+                )
+              })}
+            </div>
+          )}
+        </motion.div>
 
         {/* Chart + Recent Activity */}
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16, marginBottom: 24 }}>

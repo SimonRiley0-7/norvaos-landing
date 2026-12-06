@@ -6,6 +6,7 @@ import { BorderBeam } from './BorderBeam'
 import { SCENARIOS, PLACEHOLDER_CYCLE, getResponse } from '../data/responses'
 import { useCinematic } from '../context/CinematicContext'
 import { Marquee } from './Marquee'
+import { getLatestDownloadUrls } from '../lib/latestRelease'
 
 const CHIPS = [
   'What can you do?',
@@ -209,6 +210,17 @@ export function PromptBox({ theme, onThemeSwitch, onScrollToWaitlist }) {
     return id
   }, [])
 
+  const latestUrlsRef = useRef({
+    mac: 'https://github.com/SimonRiley0-7/landingpage-install/releases/latest',
+    win: 'https://github.com/SimonRiley0-7/landingpage-install/releases/latest',
+  })
+
+  useEffect(() => {
+    getLatestDownloadUrls().then((urls) => {
+      latestUrlsRef.current = urls
+    }).catch(() => {})
+  }, [])
+
   const sendMessage = useCallback((text) => {
     if (!text.trim()) return
     const response = getResponse(text)
@@ -218,10 +230,10 @@ export function PromptBox({ theme, onThemeSwitch, onScrollToWaitlist }) {
       const platform = navigator.userAgent.toLowerCase()
       if (platform.includes('mac')) {
         response.text = "Downloading NORVA for Mac..."
-        response.downloadUrl = "https://github.com/SimonRiley0-7/landingpage-install/releases/download/v1.0.0/NORVA-1.0.0-arm64.dmg"
+        response.downloadUrl = latestUrlsRef.current.mac
       } else if (platform.includes('win')) {
         response.text = "Downloading NORVA for Windows..."
-        response.downloadUrl = "https://github.com/SimonRiley0-7/landingpage-install/releases/download/v1.0.0/NORVA.Setup.1.0.0.exe"
+        response.downloadUrl = latestUrlsRef.current.win
       } else {
         response.text = "NORVA is currently only available for Mac and Windows. Join the waitlist for updates!"
         response.action = 'showEmailInput'

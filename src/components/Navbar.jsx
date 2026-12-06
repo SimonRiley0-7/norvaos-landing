@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Menu, X, ArrowRight } from 'lucide-react'
 import { NorvaBrandLockup } from './NorvaLogo'
+import { getLatestDownloadUrls } from '../lib/latestRelease'
 
 export function AppleIcon({ size = 16, className = '' }) {
   return (
@@ -56,14 +57,15 @@ export function Navbar({ onDownloadClick, onNavigate }) {
     }
   }
 
-  const handleDownload = () => {
+  const handleDownload = async () => {
     setMobileMenuOpen(false)
     if (onDownloadClick) {
       onDownloadClick()
     } else {
-      // Default direct download for macOS
+      const urls = await getLatestDownloadUrls()
+      const isWin = navigator.userAgent.toLowerCase().includes('win')
       const link = document.createElement('a')
-      link.href = 'https://github.com/SimonRiley0-7/landingpage-install/releases/download/v1.0.0/NORVA-1.0.0-arm64.dmg'
+      link.href = isWin ? urls.win : urls.mac
       link.download = ''
       document.body.appendChild(link)
       link.click()
@@ -73,7 +75,7 @@ export function Navbar({ onDownloadClick, onNavigate }) {
       fetch('/api/download', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ platform: 'mac' }),
+        body: JSON.stringify({ platform: isWin ? 'windows' : 'mac' }),
       }).catch(() => {})
     }
   }
