@@ -53,14 +53,20 @@ app.post('/api/waitlist', async (req, res) => {
 
     console.log(`[WAITLIST NEW] ${email} joined via ${result.provider}! Total subscribers: ${result.totalCount}`)
 
-    // Trigger welcome email asynchronously
-    sendWelcomeEmail(email.trim()).catch(err => console.error('Welcome email trigger error:', err))
+    // Await welcome email so Vercel Serverless doesn't freeze before SMTP completes
+    let emailResult = null
+    try {
+      emailResult = await sendWelcomeEmail(email.trim())
+    } catch (err) {
+      console.error('Welcome email trigger error:', err)
+    }
 
     return res.status(201).json({
       success: true,
       message: "You're on the waitlist! We'll notify you through email once NORVA is live.",
       totalCount: result.totalCount,
       provider: result.provider,
+      emailProvider: emailResult?.provider || null,
     })
   } catch (err) {
     console.error('Waitlist API error:', err)
