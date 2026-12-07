@@ -102,7 +102,7 @@ export function NorvaBrandLockup({ size = 28, showWordmark = true, className = '
           className="font-semibold tracking-[0.08em] text-[17px] text-[#17171C]"
           style={{ letterSpacing: '0.08em' }}
         >
-          NORVA
+          Norva OS
         </span>
       )}
     </div>
