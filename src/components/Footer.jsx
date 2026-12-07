@@ -111,6 +111,22 @@ export function Footer({ onOpenModal, onNavigate }) {
           </div>
         </div>
 
+        {/* Google OAuth & App Purpose Compliance Note */}
+        <div className="mt-6 pt-5 border-t border-[#E8E6E1] text-[12px] text-[#6B6B76] leading-relaxed">
+          <strong>Norva OS</strong> is a local-first desktop productivity assistant for macOS and Windows that helps you manage Gmail,
+          Google Calendar, reminders, documents, and local files on your device. Norva OS adheres to the{' '}
+          <a
+            href="https://developers.google.com/terms/api-services-user-data-policy"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-[#7B5CF0] hover:underline"
+          >
+            Google API Services User Data Policy (Limited Use)
+          </a>{' '}
+          and does not use Google APIs for AI image generation or non-consensual intimate imagery (NCII). Read our{' '}
+          <a href="/privacy" className="text-[#7B5CF0] hover:underline">Privacy Policy</a>.
+        </div>
+
         {/* Bottom line */}
         <div className="pt-6 sm:pt-8 flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4 text-xs text-[#8E8E98] text-center sm:text-left">
           <p>© 2026 Norva OS. All rights reserved.</p>

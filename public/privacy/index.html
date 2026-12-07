@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Privacy Policy — NORVA OS (norvaos)</title>
-  <meta name="description" content="Privacy Policy and Google API Services User Data Policy (Limited Use) disclosure for NORVA OS desktop productivity assistant." />
+  <title>Privacy Policy — Norva OS</title>
+  <meta name="description" content="Comprehensive Privacy Policy, Google API Services User Data Policy (Limited Use), data collection, retention, and security practices for Norva OS." />
   <style>
     body {
       margin: 0;
@@ -12,78 +12,154 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       background: #FAF9F7;
       color: #17171C;
-      line-height: 1.65;
+      line-height: 1.7;
     }
     .container {
-      max-width: 780px;
+      max-width: 820px;
       margin: 0 auto;
       background: #FFFFFF;
       border: 1px solid #E8E6E1;
       border-radius: 16px;
-      padding: 36px 32px;
+      padding: 40px 36px;
     }
-    h1 { margin-top: 0; font-size: 28px; letter-spacing: -0.02em; }
-    h2 { margin-top: 28px; font-size: 18px; color: #17171C; }
+    h1 { margin-top: 0; font-size: 30px; letter-spacing: -0.02em; }
+    h2 { margin-top: 30px; font-size: 19px; color: #17171C; border-bottom: 1px solid #F0EFEA; padding-bottom: 6px; }
+    h3 { margin-top: 18px; font-size: 15.5px; color: #27272F; }
     p, li { font-size: 15px; color: #3A3A46; }
-    ul { padding-left: 20px; }
+    ul { padding-left: 22px; }
+    li { margin-bottom: 6px; }
     .meta { font-size: 13px; color: #6B6B76; margin-bottom: 24px; }
     .box {
       background: #F4F2FA;
       border: 1px solid #DDD6FE;
       border-radius: 10px;
-      padding: 14px 16px;
-      margin: 16px 0;
+      padding: 16px 18px;
+      margin: 18px 0;
     }
     a { color: #6D28D9; }
   </style>
 </head>
 <body>
   <main class="container">
-    <h1>NORVA OS (norvaos) — Privacy Policy</h1>
-    <p class="meta">Effective Date: December 2026 · Website: <a href="https://www.norvaos.co.in/">https://www.norvaos.co.in/</a> · Contact: <a href="mailto:act@norvaos.co.in">act@norvaos.co.in</a></p>
-
-    <p>
-      NORVA OS ("NORVA", "we", "our") is a local-first desktop productivity assistant for macOS and Windows that helps users organize local files, summarize documents, manage reminders, review calendar schedules, and triage or draft emails. We are committed to strict user privacy and data sovereignty.
+    <h1>Privacy Policy — Norva OS</h1>
+    <p class="meta">
+      Last Updated: December 7, 2026 · Application Name: Norva OS · Home Page:
+      <a href="https://www.norvaos.co.in/">https://www.norvaos.co.in/</a> · Contact:
+      <a href="mailto:act@norvaos.co.in">act@norvaos.co.in</a>
     </p>
 
-    <h2>1. Google User Data We Access</h2>
-    <p>When you explicitly connect your Google account via Google OAuth 2.0, NORVA requests only the permissions required to provide the features you choose to enable:</p>
+    <p>
+      Norva OS ("Norva OS", "NORVA", "we", "our", or "us") provides a local-first desktop productivity assistant for macOS and Windows.
+      Norva OS helps individual users organize local files, summarize local documents, manage tasks and reminders, view upcoming calendar schedules,
+      and triage or draft email replies directly on their own computer. This Privacy Policy explains what information we collect, how we use and protect it,
+      how we handle data obtained through Google APIs, and what rights and controls you have over your data.
+    </p>
+
+    <h2>1. Information We Access and Collect</h2>
+
+    <h3>1.1 Google User Data (Accessed Only With Your Explicit OAuth Consent)</h3>
+    <p>
+      Connecting a Google account to Norva OS is completely optional. If you choose to authorize Norva OS via Google OAuth 2.0, we request only the
+      permissions (scopes) necessary to provide the productivity features you select:
+    </p>
     <ul>
-      <li><strong>Gmail Access (Read &amp; Send/Draft):</strong> Used solely to display your inbox inside NORVA, generate local email summaries and deadline reminders, and draft or send email replies when explicitly instructed by you.</li>
-      <li><strong>Google Calendar Access:</strong> Used solely to display upcoming meetings, resolve schedule conflicts, and prepare local meeting briefings.</li>
-      <li><strong>Basic Account Profile (Email Address):</strong> Used solely to identify which Google account is linked inside your local NORVA workspace.</li>
+      <li>
+        <strong>Gmail Read Access (<code>https://www.googleapis.com/auth/gmail.readonly</code>):</strong>
+        Used solely to read your recent inbox threads and messages locally on your device so Norva OS can generate daily briefings, surface action items and deadlines, and display unread emails inside your local Norva OS workspace.
+      </li>
+      <li>
+        <strong>Gmail Send &amp; Compose Access (<code>https://www.googleapis.com/auth/gmail.send</code> / <code>gmail.compose</code>):</strong>
+        Used solely to create email drafts or send an email when you explicitly ask Norva OS to draft or send a message on your behalf. Norva OS never sends emails without your explicit action or confirmation.
+      </li>
+      <li>
+        <strong>Google Calendar Access (<code>https://www.googleapis.com/auth/calendar.readonly</code> / <code>calendar.events</code>):</strong>
+        Used solely to display your upcoming schedule, identify scheduling conflicts, create calendar events you explicitly request, and prepare local meeting briefings.
+      </li>
+      <li>
+        <strong>Basic Account Identity (<code>userinfo.email</code>):</strong>
+        Used solely to display which Google account is currently connected in your Norva OS settings.
+      </li>
     </ul>
 
-    <h2>2. How We Use, Store, and Protect Google User Data</h2>
+    <h3>1.2 Local Desktop Files &amp; Workspace Data</h3>
+    <p>
+      When you ask Norva OS to search, read, summarize, edit, or organize files or folders on your computer, Norva OS accesses only the local directories and files
+      necessary to perform your requested command. Local file contents are processed on your device and are never uploaded to Norva OS servers.
+    </p>
+
+    <h3>1.3 Website Waitlist &amp; Optional Desktop App Telemetry</h3>
     <ul>
-      <li><strong>Local-First Processing:</strong> Email contents, calendar events, and OAuth tokens are processed and stored locally on your own device (in your OS application data directory).</li>
-      <li><strong>No Sale or Third-Party Sharing:</strong> We do not sell, rent, lease, or transfer your Google user data to third parties, data brokers, or advertisers.</li>
-      <li><strong>No Generalized AI Model Training:</strong> Google user data is never used to train generalized or third-party AI/ML models.</li>
-      <li><strong>Acceptable Use &amp; Safety:</strong> NORVA is strictly a desktop productivity tool (email, calendar, file, and document workflows) and does not use Google APIs for image generation or AI-generated non-consensual intimate imagery (NCII).</li>
+      <li>
+        <strong>Waitlist Form:</strong> If you voluntarily submit your email address on <a href="https://www.norvaos.co.in/">https://www.norvaos.co.in/</a>, we collect your email address solely to notify you about beta releases and product updates.
+      </li>
+      <li>
+        <strong>Optional Usage Heartbeat:</strong> The Norva OS desktop app includes a toggleable anonymous heartbeat (sending a randomly generated local installation UUID, app version, OS platform, and optionally the display name you entered in your local profile) to measure active installations. You can disable this heartbeat or name sharing at any time in Norva OS Settings. No email contents, calendar events, file contents, or user prompts are ever included in telemetry.
+      </li>
     </ul>
+
+    <h2>2. How We Use Information</h2>
+    <p>We use the information described above strictly to:</p>
+    <ul>
+      <li>Provide core desktop productivity features (inbox triage, email drafting/sending requested by you, calendar briefings, reminders, and local file management).</li>
+      <li>Maintain and display your local Norva OS workspace state on your device.</li>
+      <li>Measure aggregate active installations and app version adoption (when optional telemetry is enabled).</li>
+      <li>Respond to support requests or send release notifications to waitlist subscribers.</li>
+    </ul>
+    <p>
+      <strong>Prohibited Uses:</strong> Norva OS does <strong>not</strong> use Google APIs or user data for targeted advertising, data brokerage, creditworthiness assessment,
+      or AI-generated non-consensual intimate imagery (NCII) or any form of image generation.
+    </p>
 
     <div class="box">
-      <strong>Google API Services User Data Policy (Limited Use Disclosure):</strong><br />
-      NORVA's use and transfer to any other app of information received from Google APIs will adhere to the
-      <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener noreferrer">Google API Services User Data Policy</a>,
-      including the Limited Use requirements.
+      <h2>3. Google API Services User Data Policy (Limited Use Disclosure)</h2>
+      <p style="margin-bottom:0;">
+        Norva OS's use and transfer to any other app of information received from Google APIs will adhere to the
+        <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener noreferrer">Google API Services User Data Policy</a>,
+        including the Limited Use requirements. Specifically:
+      </p>
+      <ul>
+        <li>We only use Google user data to provide or improve user-facing productivity features visible within Norva OS.</li>
+        <li>We do <strong>not</strong> transfer or disclose Google user data to third parties except as necessary to provide the user-requested feature, comply with applicable law, or as part of a merger/acquisition with user notice.</li>
+        <li>We do <strong>not</strong> sell Google user data or use Google user data for serving advertisements.</li>
+        <li>We do <strong>not</strong> allow humans to read your Google user data unless we have your affirmative consent for specific troubleshooting, it is necessary for security purposes, or it is required by law.</li>
+        <li>We do <strong>not</strong> use Google user data (or any Workspace API data) to develop, improve, or train generalized AI or machine learning models.</li>
+      </ul>
     </div>
 
-    <h2>3. Data Retention, Deletion, and Revoking Access</h2>
-    <p>
-      Your Google OAuth tokens and cached data remain solely on your device until you unlink your account or uninstall NORVA. You can disconnect your Google account at any time inside NORVA Settings (<strong>Connected Integrations → Disconnect</strong>) or revoke NORVA's permissions directly in your Google Account settings at
-      <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener noreferrer">https://myaccount.google.com/permissions</a>.
-    </p>
-
-    <h2>4. Website Waitlist &amp; Optional App Telemetry</h2>
+    <h2>4. Data Storage, Security, and Retention</h2>
     <ul>
-      <li><strong>Waitlist Signups:</strong> If you submit your email on <a href="https://www.norvaos.co.in/">https://www.norvaos.co.in/</a>, we store your email address solely to send beta access notifications.</li>
-      <li><strong>Optional App Heartbeat:</strong> The desktop app includes an optional, toggleable anonymous heartbeat (random local UUID, app version, OS platform, and optional display name) to measure active installations. You can disable it anytime in NORVA Settings.</li>
+      <li>
+        <strong>On-Device Storage:</strong> Your Google OAuth tokens, local email caches, calendar caches, and reminders are stored locally on your own computer inside your operating system's application data directory (e.g., <code>~/Library/Application Support/Norva</code> on macOS or <code>%APPDATA%\Norva</code> on Windows).
+      </li>
+      <li>
+        <strong>Transport Security:</strong> All communication with Google APIs occurs directly between your device and Google over encrypted HTTPS/TLS connections.
+      </li>
+      <li>
+        <strong>Retention Period:</strong> Local OAuth tokens and cached productivity data remain on your device only until you disconnect your Google account, clear app data, or uninstall Norva OS. Waitlist emails are retained until you unsubscribe or request deletion.
+      </li>
     </ul>
 
-    <h2>5. Contact Us</h2>
+    <h2>5. Your Controls, Data Deletion, and Revoking Access</h2>
+    <p>You remain in full control of your data at all times:</p>
+    <ul>
+      <li><strong>Disconnect Inside Norva OS:</strong> Open Norva OS Settings → Connected Integrations and click <strong>Disconnect</strong> next to Google to delete local OAuth tokens and stop syncing immediately.</li>
+      <li><strong>Revoke via Google:</strong> You can revoke Norva OS's access to your Google account at any time on your <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener noreferrer">Google Account Permissions</a> page.</li>
+      <li><strong>Request Deletion:</strong> To request deletion of your waitlist email or telemetry identifier, email us at <a href="mailto:act@norvaos.co.in">act@norvaos.co.in</a>.</li>
+    </ul>
+
+    <h2>6. Children's Privacy</h2>
     <p>
-      For privacy questions, data deletion requests, or support, contact us at
+      Norva OS is not directed to individuals under the age of 13 (or the applicable age of digital consent in your jurisdiction), and we do not knowingly collect personal information from children.
+    </p>
+
+    <h2>7. Changes to This Privacy Policy</h2>
+    <p>
+      We may update this Privacy Policy from time to time to reflect product or legal changes. Any updates will be posted on this page with an updated "Last Updated" date.
+    </p>
+
+    <h2>8. Contact Information</h2>
+    <p>
+      If you have questions about this Privacy Policy or Norva OS's data practices, please contact the Norva OS team at
       <a href="mailto:act@norvaos.co.in">act@norvaos.co.in</a> or <a href="mailto:shivamwadatkar16@gmail.com">shivamwadatkar16@gmail.com</a>.
     </p>
   </main>
