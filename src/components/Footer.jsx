@@ -122,9 +122,8 @@ export function Footer({ onOpenModal, onNavigate }) {
             className="text-[#7B5CF0] hover:underline"
           >
             Google API Services User Data Policy (Limited Use)
-          </a>{' '}
-          and does not use Google APIs for AI image generation or non-consensual intimate imagery (NCII). Read our{' '}
-          <a href="/privacy" className="text-[#7B5CF0] hover:underline">Privacy Policy</a>.
+          </a>
+          . Read our <a href="/privacy" className="text-[#7B5CF0] hover:underline">Privacy Policy</a>.
         </div>
 
         {/* Bottom line */}

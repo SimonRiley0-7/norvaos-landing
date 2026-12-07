@@ -54,9 +54,8 @@ export function HeroSection({ onWatchDemo, onDownloadClick }) {
             {/* 2. Main headline: "Your desktop works for you." */}
             <motion.h1
               id="hero-heading"
-              initial={{ opacity: 0, y: 22 }}
+              initial={{ opacity: 1, y: 0 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.2, duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
               className="text-[34px] xs:text-[40px] sm:text-[52px] md:text-[60px] lg:text-[66px] font-medium text-[#17171C] tracking-tight leading-[1.08] sm:leading-[1.06] mb-5 sm:mb-6"
               style={{
                 fontFamily: "'Switzer', sans-serif",
@@ -80,9 +79,8 @@ export function HeroSection({ onWatchDemo, onDownloadClick }) {
             {/* 3. Description */}
             <motion.p
               id="hero-description"
-              initial={{ opacity: 0, y: 18 }}
+              initial={{ opacity: 1, y: 0 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.35, duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
               className="text-[16px] sm:text-[18px] text-[#5A5A66] leading-relaxed max-w-[440px] mb-7 sm:mb-8 font-normal"
             >
               Norva OS is a local-first desktop productivity assistant for macOS and Windows that helps
