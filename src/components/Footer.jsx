@@ -75,7 +75,6 @@ export function Footer({ onOpenModal, onNavigate }) {
               <li>
                 <a
                   href="/privacy"
-                  onClick={(e) => handleOpen(e, 'privacy')}
                   className="hover:text-[#111116] transition-colors cursor-pointer"
                 >
                   Privacy Policy

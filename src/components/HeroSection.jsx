@@ -48,7 +48,7 @@ export function HeroSection({ onWatchDemo, onDownloadClick }) {
               className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full liquid-glass-pill text-[#17171C] text-[13px] font-medium mb-6 select-none"
             >
               <Lock size={12} className="text-[#7B5CF0] stroke-[2.2]" />
-              <span>The Local-First Agentic OS</span>
+              <span>Local-First Email, Calendar &amp; File Assistant</span>
             </motion.div>
 
             {/* 2. Main headline: "Your desktop works for you." */}
