@@ -15,6 +15,8 @@ import { DemoModal } from './components/DemoModal'
 import { Dashboard } from './components/Dashboard'
 import { LegalContactModals } from './components/LegalContactModals'
 import { TeamPage } from './components/TeamPage'
+import { DownloadAuthModal } from './components/DownloadAuthModal'
+import { supabase } from './lib/supabaseClient'
 import { getLatestDownloadUrls } from './lib/latestRelease'
 
 export default function App() {
@@ -31,6 +33,7 @@ export default function App() {
   })
 
   const [showDemoModal, setShowDemoModal] = useState(false)
+  const [downloadAuthModal, setDownloadAuthModal] = useState({ open: false, platform: 'mac' })
   const [activeModal, setActiveModal] = useState(() => {
     if (typeof window !== 'undefined') {
       const p = window.location.pathname
@@ -70,7 +73,7 @@ export default function App() {
     window.history.pushState(null, '', '/')
   }, [])
 
-  const handleDownload = useCallback(async (platform = 'mac') => {
+  const triggerActualDownload = useCallback(async (platform = 'mac', user = null, providerOverride = null) => {
     const isWin = String(platform).toLowerCase().includes('win')
     let targetUrl = isWin
       ? 'https://github.com/SimonRiley0-7/landingpage-install/releases/download/v1.0.63/NORVA-Setup-1.0.63.exe'
@@ -84,10 +87,15 @@ export default function App() {
     } catch (_) {}
 
     try {
-      fetch('/api/track-download', {
+      fetch('/api/download', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ platform: isWin ? 'windows' : 'mac' }),
+        body: JSON.stringify({
+          platform: isWin ? 'windows' : 'mac',
+          email: user?.email || null,
+          name: user?.user_metadata?.full_name || user?.user_metadata?.name || null,
+          auth_provider: providerOverride || user?.app_metadata?.provider || 'email',
+        }),
       }).catch(() => {})
     } catch (_) {}
 
@@ -98,6 +106,40 @@ export default function App() {
     link.click()
     document.body.removeChild(link)
   }, [])
+
+  // Auto-complete download when returning from Google OAuth
+  useEffect(() => {
+    if (!supabase) return
+    const checkPending = async (session) => {
+      const pending = sessionStorage.getItem('norva_pending_download')
+      if (pending && session?.user) {
+        sessionStorage.removeItem('norva_pending_download')
+        setDownloadAuthModal({ open: false, platform: pending })
+        await triggerActualDownload(pending, session.user, 'google')
+      }
+    }
+    supabase.auth.getSession().then(({ data }) => checkPending(data?.session)).catch(() => {})
+    const { data: sub } = supabase.auth.onAuthStateChange((_event, session) => {
+      checkPending(session)
+    })
+    return () => sub?.subscription?.unsubscribe?.()
+  }, [triggerActualDownload])
+
+  const handleDownload = useCallback(async (platform = 'mac') => {
+    const normalized = String(platform).toLowerCase().includes('win') ? 'windows' : 'mac'
+    if (supabase) {
+      try {
+        const { data } = await supabase.auth.getSession()
+        if (data?.session?.user) {
+          await triggerActualDownload(normalized, data.session.user)
+          return
+        }
+      } catch (_) {}
+      setDownloadAuthModal({ open: true, platform: normalized })
+      return
+    }
+    await triggerActualDownload(normalized)
+  }, [triggerActualDownload])
 
   // Dedicated Team Page route
   if (currentPath === '/team') {
@@ -151,6 +193,17 @@ export default function App() {
 
       {/* Footer: Comprehensive Links, Architecture & Legal */}
       <Footer onOpenModal={handleOpenModal} onNavigate={handleNavigate} />
+
+      <DownloadAuthModal
+        isOpen={downloadAuthModal.open}
+        platform={downloadAuthModal.platform}
+        onClose={() => setDownloadAuthModal(prev => ({ ...prev, open: false }))}
+        onAuthenticated={(user, provider) => {
+          const p = downloadAuthModal.platform
+          setDownloadAuthModal({ open: false, platform: p })
+          triggerActualDownload(p, user, provider)
+        }}
+      />
 
       {/* Interactive Product Demo Modal */}
       <DemoModal

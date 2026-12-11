@@ -130,10 +130,13 @@ function DownloadRow({ item, index }) {
         </div>
         <div>
           <div style={{ fontSize: 13, color: 'rgba(255,255,255,0.8)', fontFamily: 'monospace' }}>
-            {isMac ? 'macOS' : 'Windows'}
+            {item.email ? item.email : (isMac ? 'macOS' : 'Windows')}
           </div>
-          <div style={{ fontSize: 10, color: 'rgba(255,255,255,0.25)', fontFamily: 'monospace' }}>
-            {item.id?.slice(0, 8)}...
+          <div style={{ fontSize: 10, color: 'rgba(255,255,255,0.3)', fontFamily: 'monospace' }}>
+            {isMac ? 'macOS' : 'Windows'}
+            {item.auth_provider ? ` · ${item.auth_provider}` : ''}
+            {item.city || item.country ? ` · ${[item.city, item.country].filter(Boolean).join(', ')}` : ''}
+            {!item.email && item.id ? ` · ${item.id.slice(0, 8)}...` : ''}
           </div>
         </div>
       </div>

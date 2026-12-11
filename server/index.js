@@ -84,22 +84,49 @@ app.get('/api/waitlist/export', async (req, res) => {
   }
 })
 
-// Track a download event
+// Track a download event (captures authenticated user + IP/geo headers)
 app.post('/api/download', async (req, res) => {
-  const { platform } = req.body
+  const { platform, email, name, auth_provider } = req.body || {}
   if (!platform || !['mac', 'windows'].includes(platform)) {
     return res.status(400).json({ error: 'Invalid platform. Must be mac or windows.' })
   }
 
+  const forwarded = req.headers['x-forwarded-for']
+  const ip = (Array.isArray(forwarded) ? forwarded[0] : (forwarded || '')).split(',')[0].trim() || req.socket?.remoteAddress || null
+  const country = req.headers['x-vercel-ip-country'] || req.headers['cf-ipcountry'] || null
+  const city = req.headers['x-vercel-ip-city'] ? decodeURIComponent(req.headers['x-vercel-ip-city']) : null
+
+  // Also record authenticated downloader email in waitlist if not already present
+  if (email && typeof email === 'string') {
+    try {
+      const already = await isEmailSubscribed(email)
+      if (!already) await addSubscriber(email)
+    } catch (_) {}
+  }
+
   if (!isSupabaseConfigured) {
-    console.log(`[DOWNLOAD TRACKED] Platform: ${platform} (local only — Supabase not configured)`)
+    console.log(`[DOWNLOAD TRACKED] Platform: ${platform}, Email: ${email || 'anon'}, Geo: ${city || ''}/${country || ''}`)
     return res.status(200).json({ success: true, provider: 'local' })
   }
 
   try {
-    const { error } = await supabase.from('downloads').insert([{ platform }])
+    const richRow = {
+      platform,
+      ...(email ? { email } : {}),
+      ...(name ? { name } : {}),
+      ...(auth_provider ? { auth_provider } : {}),
+      ...(country ? { country } : {}),
+      ...(city ? { city } : {}),
+      ...(ip ? { ip } : {}),
+    }
+    let { error } = await supabase.from('downloads').insert([richRow])
+    // Graceful fallback if downloads table only has `platform` column
+    if (error) {
+      const fallbackRes = await supabase.from('downloads').insert([{ platform }])
+      error = fallbackRes.error
+    }
     if (error) throw error
-    console.log(`[DOWNLOAD TRACKED] Platform: ${platform}`)
+    console.log(`[DOWNLOAD TRACKED] Platform: ${platform}, Email: ${email || 'anon'}`)
     return res.status(201).json({ success: true, provider: 'supabase' })
   } catch (err) {
     console.error('[DOWNLOAD TRACK ERROR]', err)
