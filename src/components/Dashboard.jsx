@@ -350,6 +350,7 @@ export function Dashboard() {
   const [githubDownloads, setGithubDownloads] = useState(null)
   const [loading, setLoading] = useState(true)
   const [lastRefresh, setLastRefresh] = useState(null)
+  const [waitlistSearch, setWaitlistSearch] = useState('')
 
   const fetchStats = useCallback(async () => {
     setLoading(true)
@@ -407,8 +408,6 @@ export function Dashboard() {
   }
 
   if (!isAuthed) return <LoginScreen onLogin={handleLogin} />
-
-  const [waitlistSearch, setWaitlistSearch] = useState('')
 
   const handleExportCSV = () => {
     const list = stats?.recentWaitlist || []
