@@ -211,8 +211,8 @@ export function PromptBox({ theme, onThemeSwitch, onScrollToWaitlist }) {
   }, [])
 
   const latestUrlsRef = useRef({
-    mac: 'https://github.com/SimonRiley0-7/landingpage-install/releases/latest',
-    win: 'https://github.com/SimonRiley0-7/landingpage-install/releases/latest',
+    mac: 'https://github.com/SimonRiley0-7/landingpage-install/releases/download/v1.0.63/NORVA-1.0.63-arm64.dmg',
+    win: 'https://github.com/SimonRiley0-7/landingpage-install/releases/download/v1.0.63/NORVA-Setup-1.0.63.exe',
   })
 
   useEffect(() => {

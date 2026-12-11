@@ -15,6 +15,7 @@ import { DemoModal } from './components/DemoModal'
 import { Dashboard } from './components/Dashboard'
 import { LegalContactModals } from './components/LegalContactModals'
 import { TeamPage } from './components/TeamPage'
+import { getLatestDownloadUrls } from './lib/latestRelease'
 
 export default function App() {
   // Render private admin dashboard at /dashboard route
@@ -69,19 +70,33 @@ export default function App() {
     window.history.pushState(null, '', '/')
   }, [])
 
-  const handleDownload = useCallback((platform = 'mac') => {
-    const notifyEl = document.getElementById('notify-me')
-    if (notifyEl) {
-      notifyEl.scrollIntoView({ behavior: 'smooth', block: 'center' })
-      setTimeout(() => {
-        const input = document.getElementById('beta-email-input')
-        if (input) {
-          input.focus()
-          input.classList.add('ring-2', 'ring-[#7B5CF0]')
-          setTimeout(() => input.classList.remove('ring-2', 'ring-[#7B5CF0]'), 2500)
-        }
-      }, 450)
-    }
+  const handleDownload = useCallback(async (platform = 'mac') => {
+    const isWin = String(platform).toLowerCase().includes('win')
+    let targetUrl = isWin
+      ? 'https://github.com/SimonRiley0-7/landingpage-install/releases/download/v1.0.63/NORVA-Setup-1.0.63.exe'
+      : 'https://github.com/SimonRiley0-7/landingpage-install/releases/download/v1.0.63/NORVA-1.0.63-arm64.dmg'
+
+    try {
+      const urls = await getLatestDownloadUrls()
+      if (urls) {
+        targetUrl = isWin ? (urls.win || targetUrl) : (urls.mac || targetUrl)
+      }
+    } catch (_) {}
+
+    try {
+      fetch('/api/track-download', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ platform: isWin ? 'windows' : 'mac' }),
+      }).catch(() => {})
+    } catch (_) {}
+
+    const link = document.createElement('a')
+    link.href = targetUrl
+    link.rel = 'noopener noreferrer'
+    document.body.appendChild(link)
+    link.click()
+    document.body.removeChild(link)
   }, [])
 
   // Dedicated Team Page route
